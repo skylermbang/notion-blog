@@ -10,6 +10,7 @@ import RelatedPosts from '@/components/posts/related-posts';
 import { getRecordMap } from '@/libs/notion';
 import { getAllPostsFromNotion } from '@/services/posts';
 import { Post } from '@/types/post';
+import { getPostCover } from '@/utils/get-post-cover';
 
 export default async function PostPage({
   params: { slug },
@@ -56,7 +57,7 @@ export default async function PostPage({
       >
         <div className="relative aspect-[3/2] w-[90vw] max-w-[900px]">
           <Image
-            src={post.cover || '/default-post-cover.webp'}
+            src={getPostCover(post.cover, post.slug)}
             alt="cover"
             fill
             style={{ objectFit: 'contain' }}
