@@ -58,13 +58,12 @@ function Section({ title, children }: SectionProps) {
 function Summary() {
   return (
     <p>
-      Backend-focused Software Engineer with 4+ years of experience designing and delivering production systems across
-      billing, customer management, and complex third-party integrations. Skilled in building and scaling APIs using
-      Node.js, TypeScript, C#, and .NET, with hands-on ownership of cloud infrastructure on AWS. Experienced in
-      improving deployment pipelines, building internal tooling, and resolving high-severity production incidents under
-      SLA. Currently expanding into full-stack development with Next.js, NestJS, and React through a personal
-      AI-powered reading platform. Seeking a backend or full-stack engineering role where I can contribute strong
-      system design fundamentals and a bias for shipping reliable software.
+      Backend Software Engineer building and supporting production APIs and services for energy and technology
+      platforms. I work with REST APIs, Node.js, TypeScript, SQL, and AWS, and contribute to Gentrack’s migration
+      from a proprietary language to C#/.NET through feature development, debugging, and automated testing.
+      I investigate production issues across application code, databases, and infrastructure, and own features
+      from requirements through deployment and support. I’m also interested in using AI-driven automation to
+      improve engineering workflows.
     </p>
   );
 }
@@ -74,15 +73,16 @@ function Experience() {
     <div>
       <h3 className="font-semibold">Gentrack — Software Engineer, Delivery Engineering</h3>
       <p className="text-sm text-gray-500 mb-2">Aug 2022 – Present</p>
+      <p className="mb-2 text-sm">Energy retail platform covering billing, compliance, and payments</p>
       <ul className="list-disc list-inside ml-4 space-y-1">
-        <li>Designed and rebuilt a billing/invoicing system serving 30,000+ end customers across energy retailers including Amber Electric, Solstice Energy, and Vocus on AWS-hosted infrastructure.</li>
-        <li>Implemented AEMO/AEMC regulatory changes across the Australian Energy Market (AUE) product, including NEM12/NEM13 meter data format updates and R46 schema changes to maintain compliance with evolving market rules.</li>
-        <li>Contributed to the Improving Consumer Confidence in Retailer Energy Plan (ICCIREP) initiative by implementing vulnerable customer account detection logic and offset transaction processing to meet regulatory consumer protection requirements.</li>
-        <li>Implemented NAB bank payment integration and designed the Service Order Charge feature end-to-end, including APIs, business rules, and data models to support annual pricing updates across multiple client environments.</li>
-        <li>Built a Python-based internal pricing automation tool that replaced a manual annual process, eliminating human error and reducing update time from days to minutes; also developed onboarding tooling that standardised environment setup and accelerated new engineer ramp-up.</li>
-        <li>Diagnosed and resolved recurring failures in legacy CI/CD pipelines, implementing automated fixes that achieved zero deployment failures across 20+ consecutive releases and cut average release cycle time by ~40%.</li>
-        <li>Led root-cause analysis and resolved 100+ production incidents within SLA, conducting post-mortems and implementing preventive fixes that strengthened system reliability for customer-facing platforms.</li>
-        <li>Authored technical runbooks, environment documentation, and onboarding guides that reduced new engineer ramp-up time and established repeatable processes for incident response and production support.</li>
+        <li>Led root-cause analysis on 100+ production incidents within SLA for a billing and invoicing platform serving 30,000+ customers, and implemented preventive fixes.</li>
+        <li>Investigate production SQL performance and data issues, validate fixes with QA, and support nightly performance tests.</li>
+        <li>Build and debug backend functionality in C#/.NET alongside the existing system as part of the legacy migration.</li>
+        <li>Design backend features and REST API changes for billing, account management, and integrations, including validation, error handling, and retries in payment workflows.</li>
+        <li>Own product and regulatory changes from requirements and design through automated testing, deployment, and post-release support.</li>
+        <li>Monitor and support EC2, S3, and CloudWatch, including environment setup, alarms, and dashboards.</li>
+        <li>Built internal tools and improved CI/CD pipelines, reducing deployment errors from every release cycle to roughly once every few months across multiple client environments.</li>
+        <li>Wrote technical runbooks and onboarding guides that reduced ramp-up time and standardised incident response.</li>
       </ul>
 
       <h3 className="font-semibold mt-6">Underwatch — Backend Developer</h3>
@@ -107,7 +107,8 @@ function Projects() {
       <ul className="list-disc list-inside ml-4 space-y-1">
         <li>Building an end-to-end reading platform for AI-generated children&apos;s stories, quizzes, images, and audio using Next.js, NestJS, TypeScript, Prisma, MySQL, Redis, and AWS/S3.</li>
         <li>Designed and implemented backend APIs, Prisma data models, and media handling workflows for books, pages, quizzes, user progress, and generated assets.</li>
-        <li>Developed frontend reading and quiz flows with API integration, state-driven user progress handling, and an extensible content pipeline for future multi-tenant deployment.</li>
+        <li>Developed frontend reading and quiz flows that integrate with the API and track reader progress.</li>
+        <li>Store and serve generated images and audio through AWS S3 as part of the content pipeline.</li>
       </ul>
     </div>
   );
@@ -128,9 +129,10 @@ function Education() {
 function Skills() {
   return (
     <div className="space-y-1">
-      <p><strong>Languages &amp; Frameworks:</strong> JavaScript, TypeScript, Python, C#, .NET, Node.js, NestJS, Next.js, React, SQL, REST APIs, GraphQL</p>
-      <p><strong>Cloud &amp; Infrastructure:</strong> AWS (Lambda, S3, EC2), Docker, CI/CD, Jenkins, GitHub Actions</p>
-      <p><strong>Databases &amp; Tools:</strong> MySQL, PostgreSQL, Redis, Prisma, Git, Jira</p>
+      <p><strong>Backend &amp; APIs:</strong> C#, .NET, REST APIs, SQL, GraphQL, Node.js, TypeScript, Python</p>
+      <p><strong>AWS &amp; Infrastructure:</strong> EC2, S3, CloudWatch, Lambda, environment setup and monitoring, Docker, Jenkins, GitHub Actions</p>
+      <p><strong>Databases &amp; Tools:</strong> MySQL, MongoDB, Redis, Prisma, Git, Jira</p>
+      <p><strong>Other:</strong> JavaScript, NestJS, Next.js, React</p>
     </div>
   );
 }
@@ -141,6 +143,10 @@ function Awards() {
       <div>
         <h3 className="font-semibold">Rising Star Award — Gentrack Ltd (Global)</h3>
         <p>Exceptional contributions to Delivery Engineering through incident resolution, documentation, and workflow improvements.</p>
+      </div>
+      <div>
+        <h3 className="font-semibold">People’s Choice Award — Gentrack Shark Tank APC 2026</h3>
+        <p>Recognised for developing an AI-driven Environment Diff Check Agent that identifies configuration differences to speed up investigations and reduce manual checks.</p>
       </div>
       <div>
         <h3 className="font-semibold">Creative Award — Chinese Ministry of Education</h3>

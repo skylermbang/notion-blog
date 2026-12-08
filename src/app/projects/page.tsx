@@ -6,18 +6,20 @@ export const metadata = {
 };
 
 function ProjectCard({
+  id,
   title,
   url,
-  stack,
+  stack = [],
   children,
 }: {
+  id?: string;
   title: string;
   url?: string;
-  stack: string[];
+  stack?: string[];
   children?: ReactNode;
 }) {
   return (
-    <div className="p-6 mt-6 border border-gray-300 rounded-lg shadow-md">
+    <article id={id} className="p-6 mt-6 scroll-mt-24 border border-gray-300 rounded-lg shadow-md">
       <div className="flex items-center gap-3 flex-wrap">
         <h2 className="text-xl font-semibold">{title}</h2>
         {url && (
@@ -31,18 +33,20 @@ function ProjectCard({
           </a>
         )}
       </div>
-      <div className="flex flex-wrap gap-2 mt-2">
-        {stack.map((tech) => (
-          <span
-            key={tech}
-            className="text-xs px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300"
-          >
-            {tech}
-          </span>
-        ))}
-      </div>
+      {stack.length > 0 && (
+        <div className="flex flex-wrap gap-2 mt-2">
+          {stack.map((tech) => (
+            <span
+              key={tech}
+              className="text-xs px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      )}
       {children && <div className="mt-3">{children}</div>}
-    </div>
+    </article>
   );
 }
 
@@ -51,18 +55,26 @@ export default function ProjectsPage() {
     <div className="max-w-4xl mx-auto p-8">
       <h1 className="mt-12 text-center text-3xl font-bold">Projects</h1>
       <div className="mt-8">
+        <ProjectCard id="personal-ai-team" title="Personal AI Team">
+          <p className="text-sm font-semibold">In progress</p>
+          <p className="mt-2 text-sm">
+            I’m exploring how AI assistants can work together as a personal team for everyday tasks.
+          </p>
+        </ProjectCard>
+
         <ProjectCard
           title="StoryAI"
           url="storyai.study"
           stack={['NestJS', 'Next.js', 'TypeScript', 'Prisma', 'AWS', 'OpenAI']}
         >
-          <ul className="list-disc list-inside ml-4 space-y-1 text-sm">
-            <li>End-to-end reading platform for AI-generated children&apos;s stories, quizzes, images, and audio.</li>
-            <li>Leveraged Next.js Server-Side Rendering (SSR) to improve SEO and initial page load performance.</li>
-            <li>Backend built with NestJS following a modular MVC architecture — controllers, services, and repositories — for clean separation of concerns.</li>
-            <li>Implemented CI/CD pipeline using GitHub Actions to automate testing and deployment.</li>
-            <li>Designed backend APIs, Prisma data models, and media handling workflows for books, pages, quizzes, and user progress.</li>
-            <li>Developed frontend reading and quiz flows with state-driven user progress handling.</li>
+          <p className="text-sm">
+            A reading platform for children that pairs AI-generated stories with illustrations,
+            audio, and quizzes. Readers can track their progress as they work through each book.
+          </p>
+          <ul className="mt-3 ml-4 list-disc space-y-1 text-sm">
+            <li>Built the reading and quiz flows in Next.js and used server-rendered pages for search indexing and initial page loads.</li>
+            <li>Designed the NestJS APIs, Prisma models, and media workflows for books, pages, quizzes, and reader progress.</li>
+            <li>Automated testing and deployment with GitHub Actions.</li>
           </ul>
         </ProjectCard>
 
@@ -71,10 +83,10 @@ export default function ProjectsPage() {
           url="storyvault.study"
           stack={['NestJS', 'Next.js', 'TypeScript', 'Prisma', 'AWS', 'OpenAI']}
         >
-          <ul className="list-disc list-inside ml-4 space-y-1 text-sm">
-            <li>Leveraged Next.js Server-Side Rendering (SSR) to improve SEO and initial page load performance.</li>
-            <li>Backend built with NestJS following a modular MVC architecture — controllers, services, and repositories — for clean separation of concerns.</li>
-          </ul>
+          <p className="text-sm">
+            Built a server-rendered Next.js frontend and a NestJS backend with separate
+            controllers, services, and repositories for request handling, application logic, and data access.
+          </p>
         </ProjectCard>
 
         <ProjectCard
@@ -83,15 +95,9 @@ export default function ProjectsPage() {
           stack={['React', 'Express']}
         >
           <p className="text-sm">
-            Built a full-stack learning platform to practise JWT token authentication and RESTful API design with Express.js using the MVC pattern.
+            Built a learning platform with a React frontend and a REST API in Express.
+            Used JWTs for authentication and MVC to structure the backend.
           </p>
-        </ProjectCard>
-
-        <ProjectCard
-          title="TBD"
-          stack={[]}
-        >
-          <p className="text-sm text-gray-400 italic">Coming soon.</p>
         </ProjectCard>
       </div>
     </div>

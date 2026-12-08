@@ -56,11 +56,11 @@ export default async function PostPage({
       >
         <div className="relative aspect-[3/2] w-[90vw] max-w-[900px]">
           <Image
-            src={post.cover}
+            src={post.cover || '/default-post-cover.webp'}
             alt="cover"
             fill
             style={{ objectFit: 'contain' }}
-            placeholder="blur"
+            placeholder={post.blurUrl ? 'blur' : 'empty'}
             blurDataURL={post.blurUrl}
           />
         </div>

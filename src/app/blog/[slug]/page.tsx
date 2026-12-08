@@ -54,18 +54,16 @@ export default async function PostPage({
         data-revalidated-at={new Date().getTime()}
         className="mt-4 flex flex-col items-center md:mt-20"
       >
-        {post.cover && (
-          <div className="relative aspect-[3/2] w-[90vw] max-w-[900px]">
-            <Image
-              src={post.cover}
-              alt="cover"
-              fill
-              style={{ objectFit: 'contain' }}
-              placeholder="blur"
-              blurDataURL={post.blurUrl}
-            />
-          </div>
-        )}
+        <div className="relative aspect-[3/2] w-[90vw] max-w-[900px]">
+          <Image
+            src={post.cover || '/default-post-cover.webp'}
+            alt="cover"
+            fill
+            style={{ objectFit: 'contain' }}
+            placeholder={post.blurUrl ? 'blur' : 'empty'}
+            blurDataURL={post.blurUrl}
+          />
+        </div>
         <NotionPage post={post} recordMap={recordMap} />
       </article>
       <RelatedPosts posts={relatedPosts} />
