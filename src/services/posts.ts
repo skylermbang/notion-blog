@@ -32,16 +32,16 @@ async function fetchAllPostsFromNotion() {
       const slug = properties[propertyMap['Slug']][0][0];
       const title = properties[propertyMap['Page']][0][0];
       const categories = properties[propertyMap['Category']][0][0].split(',');
-      const cover = properties[propertyMap['Cover']][0][1][0][1];
+      const cover = properties[propertyMap['Cover']]?.[0]?.[1]?.[0]?.[1];
       const date = properties[propertyMap['Date']][0][1][0][1]['start_date'];
-      const published = properties[propertyMap['Published']][0][0] === 'Yes';
+      const published = properties[propertyMap['Published']]?.[0]?.[0] === 'Yes';
 
       allPosts.push({
         id: pageId,
         title,
         slug,
         categories,
-        cover: mapImageUrl(cover, block[pageId].value) || '',
+        cover: cover ? mapImageUrl(cover, block[pageId].value) || '' : '',
         date,
         published,
         lastEditedAt,
@@ -49,9 +49,13 @@ async function fetchAllPostsFromNotion() {
     }
   });
 
-  const blurImagesPromises = allPosts.map((post) => getBlurImage(post.cover));
-  const blurImages = await Promise.all(blurImagesPromises);
-  allPosts.forEach((post, i) => (post.blurUrl = blurImages[i].base64));
+  await Promise.all(
+    allPosts.map(async (post) => {
+      if (post.cover) {
+        post.blurUrl = (await getBlurImage(post.cover)).base64;
+      }
+    })
+  );
 
   return allPosts;
 }

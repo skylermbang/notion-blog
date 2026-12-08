@@ -10,7 +10,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'www.notion.so',
+        hostname: 'app.notion.com',
       },
       {
         protocol: 'https',

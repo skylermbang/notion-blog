@@ -2,6 +2,7 @@ import { NotionAPI } from 'notion-client';
 import { Block } from 'notion-types';
 
 const notion = new NotionAPI({
+  apiBaseUrl: 'https://app.notion.com/api/v3',
   authToken: process.env.NOTION_AUTH_TOKEN,
 });
 
@@ -82,10 +83,10 @@ export function mapImageUrl(url: string, block: Block): string | null {
   }
 
   if (url.startsWith('/images')) {
-    url = `https://www.notion.so${url}`;
+    url = `https://app.notion.com${url}`;
   }
 
-  url = `https://www.notion.so${
+  url = `https://app.notion.com${
     url.startsWith('/image') ? url : `/image/${encodeURIComponent(url)}`
   }`;
 
