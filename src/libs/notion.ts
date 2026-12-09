@@ -1,5 +1,6 @@
 import { NotionAPI } from 'notion-client';
-import { Block } from 'notion-types';
+import type { Block } from 'notion-types';
+import { getPageContentBlockIds } from 'notion-utils';
 
 const notion = new NotionAPI({
   apiBaseUrl: 'https://app.notion.com/api/v3',
@@ -28,6 +29,27 @@ function normalizeRecordMap(recordMap: any) {
 export async function getRecordMap(id: string) {
   const recordMap = await notion.getPage(id);
   normalizeRecordMap(recordMap);
+
+  // The client checks for missing blocks before unwrapping Notion's response.
+  const requested = new Set<string>();
+  while (true) {
+    const missing = getPageContentBlockIds(recordMap).filter(
+      (blockId) => !recordMap.block[blockId]?.value && !requested.has(blockId)
+    );
+    if (!missing.length) {
+      break;
+    }
+
+    for (let offset = 0; offset < missing.length; offset += 100) {
+      const batch = missing.slice(offset, offset + 100);
+      batch.forEach((blockId) => requested.add(blockId));
+      const { recordMap: additional } = await notion.getBlocks(batch);
+      if (additional?.block) {
+        normalizeRecordMap(additional);
+        Object.assign(recordMap.block, additional.block);
+      }
+    }
+  }
 
   // Find the collection_view block to get collection + view IDs
   const cvBlock = Object.values(recordMap.block).find((b: any) => {
